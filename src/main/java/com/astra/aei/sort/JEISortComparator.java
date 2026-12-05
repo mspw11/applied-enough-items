@@ -1,0 +1,74 @@
+package com.astra.aei.sort;
+
+import java.util.Comparator;
+
+import appeng.api.stacks.AEFluidKey;
+import appeng.api.stacks.AEItemKey;
+import appeng.api.stacks.AEKey;
+
+/**
+ * Reproduces the ordering of JEI's ingredient list for AE2 keys.
+ * <p>
+ * Each stage only breaks ties left by the previous one, in the order JEI
+ * applies them: mod, ingredient type, then the position inside the creative
+ * inventory (items) or the fluid registry (fluids). JEI 19 has no lookup
+ * history stage in its sorter, so neither do we.
+ */
+public final class JEISortComparator {
+
+    public static final Comparator<AEKey> JEI_ASC = Comparator
+            .comparingInt((AEKey key) -> ModNameOrder.getRank(key.getModId()))
+            .thenComparingInt(JEISortComparator::getTypeRank)
+            .thenComparingInt(JEISortComparator::getCreativeTabRank)
+            .thenComparingInt(JEISortComparator::getFluidRank)
+            // Safety net for keys the stages above cannot separate: subtype
+            // variants sharing one creative-tab slot (potions, enchanted books),
+            // and anything that never shows up in a creative tab at all. Without
+            // it their order would follow hash-map iteration and jump around.
+            .thenComparing(NameOrder.ASC);
+
+    public static final Comparator<AEKey> JEI_DESC = JEI_ASC.reversed();
+
+    /**
+     * Name order. Unlike AE2's own {@code KeySorters.NAME_ASC} - which compares
+     * raw UTF-16 code units and therefore scrambles Chinese names - this is
+     * locale aware, see {@link NameOrder}.
+     */
+    public static final Comparator<AEKey> NAME_ASC = NameOrder.ASC;
+
+    public static final Comparator<AEKey> NAME_DESC = NameOrder.DESC;
+
+    /** AE2's own mod order, reproducing {@code KeySorters.MOD_ASC}. */
+    public static final Comparator<AEKey> MOD_ASC = Comparator
+            .comparing(AEKey::getModId, String.CASE_INSENSITIVE_ORDER)
+            .thenComparing(NAME_ASC);
+
+    public static final Comparator<AEKey> MOD_DESC = MOD_ASC.reversed();
+
+    private static int getTypeRank(AEKey key) {
+        // Items before fluids, so the terminal reads like a JEI list with the
+        // item columns first.
+        if (key instanceof AEItemKey) {
+            return 0;
+        }
+        if (key instanceof AEFluidKey) {
+            return 1;
+        }
+        return 2;
+    }
+
+    private static int getCreativeTabRank(AEKey key) {
+        return key instanceof AEItemKey itemKey
+                ? ItemCreativeModeTabOrder.getRank(itemKey.getItem())
+                : 0;
+    }
+
+    private static int getFluidRank(AEKey key) {
+        return key instanceof AEFluidKey fluidKey
+                ? FluidRegistrationOrder.getRank(fluidKey.getFluid())
+                : 0;
+    }
+
+    private JEISortComparator() {
+    }
+}

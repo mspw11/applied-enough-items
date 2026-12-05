@@ -1,0 +1,7 @@
+{
+  "gui.applied_enough_items.sort_by": "排序方式",
+  "gui.applied_enough_items.sort_by.jei": "JEI 顺序",
+  "gui.applied_enough_items.sort_by.name": "物品名称",
+  "gui.applied_enough_items.sort_by.amount": "物品数量",
+  "gui.applied_enough_items.sort_by.mod": "模组"
+}

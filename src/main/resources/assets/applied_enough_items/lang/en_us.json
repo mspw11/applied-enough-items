@@ -1,0 +1,7 @@
+{
+  "gui.applied_enough_items.sort_by": "Sort by",
+  "gui.applied_enough_items.sort_by.jei": "JEI order",
+  "gui.applied_enough_items.sort_by.name": "Item name",
+  "gui.applied_enough_items.sort_by.amount": "Number of items",
+  "gui.applied_enough_items.sort_by.mod": "Mod"
+}

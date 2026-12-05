@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "com.astra.aei.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "ae2.AEBaseScreenAccessor",
+    "ae2.MEStorageScreenMixin",
+    "ae2.RepoMixin",
+    "ae2.VerticalButtonBarAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
