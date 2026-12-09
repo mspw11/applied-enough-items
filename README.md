@@ -16,7 +16,7 @@ Client-side only.
 
 - **JEI order in AE2** — grouped by mod (`minecraft` first), then by creative-inventory position, which is the order JEI builds its ingredient list from.
 - **Four sort modes** — JEI, item name, stored amount, mod. The sort button in the terminal cycles through them; right-click cycles backwards.
-- **JEI is optional** — the ordering is reimplemented here, not delegated to JEI's API.
+- **No JEI dependency** — works with AE2 alone, all four modes included.
 
 ## Requirements
 
@@ -27,7 +27,7 @@ Client-side only.
 | Applied Energistics 2 | 19.2+ (the 1.21.1 line) |
 | Just Enough Items     | optional                |
 
-JEI is optional at runtime: install it if you want to compare the two lists side by side, which is the whole point of the mod. It is not needed for the ordering to work.
+JEI is optional: the ordering rules are reimplemented here rather than called from JEI, so the terminal sorts the same way whether JEI is installed or not.
 
 ## Installation
 
