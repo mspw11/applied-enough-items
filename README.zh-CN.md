@@ -1,8 +1,6 @@
 # Applied Enough Items
 
-|                      |          |
-| -------------------- | -------- |
-| [English](README.md) | **简体中文** |
+[English](README.md) | **简体中文**
 
 > **上游项目：** [Applied Enough Items](https://github.com/AquentisAXY/applied-enough-items)，作者 AqumpusAXY、JasmineRain，面向 Minecraft 1.20.1 / Forge。本仓库是它的 1.21.1 / NeoForge 移植版。
 
@@ -18,7 +16,7 @@
 
 ## 依赖
 
-|             |                  |
+| 组件        | 版本              |
 | ----------- | ---------------- |
 | Minecraft   | 1.21.1           |
 | 加载器         | NeoForge 21.1+   |

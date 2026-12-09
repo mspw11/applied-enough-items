@@ -1,8 +1,6 @@
 # Applied Enough Items
 
-|             |                         |
-| ----------- | ----------------------- |
-| **English** | [简体中文](README.zh-CN.md) |
+**English** | [简体中文](README.zh-CN.md)
 
 > **Upstream:** [Applied Enough Items](https://github.com/AquentisAXY/applied-enough-items) by AqumpusAXY and JasmineRain, for Minecraft 1.20.1 / Forge. This repository is the 1.21.1 / NeoForge port.
 
@@ -20,7 +18,7 @@ Client-side only — it works whether or not the server has it.
 
 ## Requirements
 
-|                       |                         |
+| Component             | Version                 |
 | --------------------- | ----------------------- |
 | Minecraft             | 1.21.1                  |
 | Loader                | NeoForge 21.1+          |
