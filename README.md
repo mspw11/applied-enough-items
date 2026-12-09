@@ -10,7 +10,7 @@ Brings JEI's ingredient order to Applied Energistics 2 storage terminals.
 
 AE2 sorts its terminals its own way. JEI sorts the way you actually expect. This mod makes them agree: items and fluids in ME terminals, ME chests and other AE2 storage screens are grouped by mod and ordered like JEI's ingredient list.
 
-Client-side only. 
+Client-side only — it works whether or not the server has it.
 
 ## Features
 
@@ -32,8 +32,6 @@ JEI is optional: the ordering rules are reimplemented here rather than called fr
 ## Installation
 
 Drop the jar into your `mods` folder.
-
-If you run a dedicated server, the mod only needs to be on the client. Installing it on the server is harmless — every mixin is registered for the client side only.
 
 ## How the JEI order is built
 
