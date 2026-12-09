@@ -6,9 +6,7 @@
 
 > **上游项目：** [Applied Enough Items](https://github.com/AquentisAXY/applied-enough-items)，作者 AqumpusAXY、JasmineRain，面向 Minecraft 1.20.1 / Forge。本仓库是它的 1.21.1 / NeoForge 移植版。
 
-把 JEI 的物品顺序带进 AE2 的存储终端。
-
-AE2 有自己的一套排序，JEI 有一套你更习惯的。这个模组让它们统一：ME 终端、ME 箱子以及其他 AE2 存储界面里的物品和流体，会先按模组归组，组内顺序与 JEI 的物品列表一致。
+习惯了 JEI 的物品顺序，回到 AE2 终端总觉得别扭。这个模组把这套顺序搬进 AE2 的存储界面：物品和流体先按模组分组，组内顺序与 JEI 完全一致。
 
 纯客户端模组。
 

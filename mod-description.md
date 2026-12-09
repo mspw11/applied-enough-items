@@ -49,7 +49,6 @@ Applied Enough Items replaces the sort button in AE2's ME terminals, ME chests a
 
 - **JEI sort order in AE2** — the same mod grouping and item order you're used to from JEI, applied to every AE2 storage screen
 - **Four sort modes** — JEI, item name, amount and mod, cycled by the button in the terminal (right-click goes backwards)
-- **Name sort that makes sense** — Chinese names are ordered by pinyin rather than Unicode code point; other languages use their own collation rules
 - **Remembers your choice** — the mode is saved to `config/applied_enough_items-client.json`, so it survives a restart. No config-screen entry: the terminal button is the single place it changes
 
 ### Requirements
@@ -61,6 +60,8 @@ Applied Enough Items replaces the sort button in AE2's ME terminals, ME chests a
 ### Notes
 
 Client-side only — install it on your client, not the server. Sorting is a display concern; nothing about your ME network changes.
+
+Name sorting follows the game language's collation rules (pinyin for Chinese) instead of AE2's raw code-point comparison.
 
 ### Credits
 
@@ -75,15 +76,14 @@ Licensed under LGPLv3. Contains code derived from Applied Energistics 2.
 ```
 ## Applied Enough Items
 
-AE2 有自己的一套排序，JEI 有一套你更习惯的。这个模组让它们统一。
+习惯了 JEI 的物品顺序，回到 AE2 终端总觉得别扭。
 
-Applied Enough Items 把 AE2 的 ME 终端、ME 箱子等存储界面的排序按钮，换成 JEI 风格的排序顺序：物品和流体先按模组归组，原版排在最前，组内顺序与 JEI 的物品列表、创造模式物品栏标签一致——你在 JEI 里看到的顺序，就是终端里的顺序。
+Applied Enough Items 把 AE2 的 ME 终端、ME 箱子等存储界面的排序换成 JEI 风格的顺序：物品和流体先按模组归组，原版排在最前，组内顺序与 JEI 的物品列表、创造模式物品栏标签一致——你在 JEI 里看到的顺序，就是终端里的顺序。
 
 ### 特性
 
 - **JEI 排序** —— 把 JEI 的模组分组与物品顺序搬到每一个 AE2 存储界面
 - **四种排序模式** —— JEI、物品名称、数量、模组，终端里的按钮点击循环（右键反向）
-- **名称排序终于说得通** —— 中文按拼音排序，不再是按 Unicode 码点乱排；其他语言按其自身规则
 - **记住你的选择** —— 模式写入 `config/applied_enough_items-client.json`，重启后仍保留。没有配置界面项，终端里的按钮是唯一的切换入口
 
 ### 依赖
@@ -95,6 +95,8 @@ Applied Enough Items 把 AE2 的 ME 终端、ME 箱子等存储界面的排序�
 ### 说明
 
 纯客户端模组，装在客户端即可。排序是显示层面的行为，不改变 ME 网络的任何数据。
+
+名称排序按游戏当前语言的规则进行（中文为拼音），与 AE2 原版逐字符比较码点的做法不同。
 
 ### 致谢
 
