@@ -102,7 +102,7 @@ AE2 原版是 `getDisplayName().getString()` + `CASE_INSENSITIVE_ORDER`，即逐
 
 ### 5.3 AMOUNT / MOD
 
-数量排序直接复用 AE2 的 `Repo.AMOUNT_ASC/DESC`。模组排序是 `modId` 分组后再按名称排（AE2 原版只比 modId，同 mod 内部顺序不定）。
+数量排序直接复用 AE2 的 `Repo.AMOUNT_ASC/DESC`。模组排序与 AE2 的 `KeySorters.MOD_ASC` 结构一致（modId 分组 + 名称 tie-break），差别只在名称这一级：原版用 `String::compareToIgnoreCase`，这里用 `NameOrder`。
 
 ---
 

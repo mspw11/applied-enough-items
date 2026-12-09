@@ -51,10 +51,9 @@ public final class JEISortComparator {
     /**
      * AE2's mod grouping, with a name order inside each mod.
      * <p>
-     * AE2's own {@code KeySorters.MOD_ASC} compares nothing but the mod id, so
-     * every item of one mod comes out in whatever order the underlying map
-     * iterates in. Adding {@link #NAME_ASC} as a tie-breaker makes that stable
-     * and readable.
+     * Same shape as AE2's {@code KeySorters.MOD_ASC} - mod id, then name -
+     * except that the name tie-breaker is locale-aware ({@link NameOrder})
+     * instead of a raw case-insensitive string comparison.
      */
     public static final Comparator<AEKey> MOD_ASC = Comparator
             .comparing(AEKey::getModId, String.CASE_INSENSITIVE_ORDER)
