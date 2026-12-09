@@ -1,37 +1,37 @@
 # Applied Enough Items
 
-**English** | [简体中文](README.zh-CN.md)
+|             |                         |
+| ----------- | ----------------------- |
+| **English** | [简体中文](README.zh-CN.md) |
+
+> **Upstream:** [Applied Enough Items](https://github.com/AquentisAXY/applied-enough-items) by AqumpusAXY and JasmineRain, for Minecraft 1.20.1 / Forge. This repository is the 1.21.1 / NeoForge port.
 
 Brings JEI's ingredient order to Applied Energistics 2 storage terminals.
 
 AE2 sorts its terminals its own way. JEI sorts the way you actually expect. This mod makes them agree: items and fluids in ME terminals, ME chests and other AE2 storage screens are grouped by mod and ordered like JEI's ingredient list.
 
-Client-side only. No blocks, items, menus or packets are added, and a server is free to run without it.
+Client-side only. 
 
 ## Features
 
 - **JEI order in AE2** — grouped by mod (`minecraft` first), then by creative-inventory position, which is the order JEI builds its ingredient list from.
 - **Four sort modes** — JEI, item name, stored amount, mod. The sort button in the terminal cycles through them; right-click cycles backwards.
-- **Name order that makes sense** — Chinese names are ordered by pinyin instead of Unicode code point, so "sort by name" finally looks like it means something. English and other languages use their own collation rules.
-- **Remembers your choice** — the mode is stored in `config/applied_enough_items-client.json`. There is deliberately no config-screen entry: the button in the terminal is the only place it changes, so the two can never disagree.
 - **JEI is optional** — the ordering is reimplemented here, not delegated to JEI's API.
-
-<!-- Screenshots: add a side-by-side comparison of JEI and an AE2 terminal once available. -->
 
 ## Requirements
 
-| | |
-|---|---|
-| Minecraft | 1.21.1 |
-| Loader | NeoForge 21.1+ |
+|                       |                         |
+| --------------------- | ----------------------- |
+| Minecraft             | 1.21.1                  |
+| Loader                | NeoForge 21.1+          |
 | Applied Energistics 2 | 19.2+ (the 1.21.1 line) |
-| Just Enough Items | optional |
+| Just Enough Items     | optional                |
 
 JEI is optional at runtime: install it if you want to compare the two lists side by side, which is the whole point of the mod. It is not needed for the ordering to work.
 
 ## Installation
 
-Drop the jar into your `mods` folder. Nothing else to configure.
+Drop the jar into your `mods` folder.
 
 If you run a dedicated server, the mod only needs to be on the client. Installing it on the server is harmless — every mixin is registered for the client side only.
 
@@ -83,4 +83,4 @@ Maintainer notes — module layout, mixin list, data flow, performance numbers a
 
 Licensed under the GNU LGPL v3.0, same as the upstream project. See [`LICENSE`](LICENSE).
 
-Originally created by **AqumpusAXY** and **JasmineRain**. This is a port to Minecraft 1.21.1 / NeoForge. Contains code derived from Applied Energistics 2.
+Originally created by **AqumpusAXY** and **JasmineRain** in [`applied-enough-items`](https://github.com/AquentisAXY/applied-enough-items). Contains code derived from Applied Energistics 2.

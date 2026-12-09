@@ -1,35 +1,37 @@
 # Applied Enough Items
 
-[English](README.md) | **简体中文**
+|                      |          |
+| -------------------- | -------- |
+| [English](README.md) | **简体中文** |
+
+> **上游项目：** [Applied Enough Items](https://github.com/AquentisAXY/applied-enough-items)，作者 AqumpusAXY、JasmineRain，面向 Minecraft 1.20.1 / Forge。本仓库是它的 1.21.1 / NeoForge 移植版。
 
 把 JEI 的物品顺序带进 AE2 的存储终端。
 
 AE2 有自己的一套排序，JEI 有一套你更习惯的。这个模组让它们统一：ME 终端、ME 箱子以及其他 AE2 存储界面里的物品和流体，会先按模组归组，组内顺序与 JEI 的物品列表一致。
 
-纯客户端模组。不新增方块、物品、菜单或网络包，服务端不装也能正常连。
+纯客户端模组。
 
 ## 功能
 
 - **AE2 里的 JEI 顺序** —— 先按模组分组（`minecraft` 在最前），再按创造模式物品栏中的位置排列，而这正是 JEI 构建物品列表的依据。
 - **四种排序模式** —— JEI、物品名称、数量、模组。终端里的排序按钮点击循环切换，右键反向。
-- **名称排序终于说得通** —— 中文按拼音排序，不再是按 Unicode 码点乱排；英文和其他语言按各自的排序规则。
-- **记住你的选择** —— 模式保存在 `config/applied_enough_items-client.json`。模组配置界面里**故意**没有这一项：终端里的按钮是唯一的切换入口，也就不存在两处设置互相矛盾。
 - **JEI 是可选的** —— 排序逻辑在本模组内重新实现，不调用 JEI 的 API。
 
 ## 环境要求
 
-| | |
-|---|---|
-| Minecraft | 1.21.1 |
-| 加载器 | NeoForge 21.1+ |
+|             |                  |
+| ----------- | ---------------- |
+| Minecraft   | 1.21.1           |
+| 加载器         | NeoForge 21.1+   |
 | 应用能源 2（AE2） | 19.2+（1.21.1 分支） |
-| JEI | 可选 |
+| JEI         | 可选               |
 
 JEI 只在你想两边对照时才有用——而"对照"恰好是这个模组的初衷。排序本身不依赖它。
 
 ## 安装
 
-把 jar 放进 `mods` 文件夹即可，没有其他配置。
+把 jar 放进 `mods` 文件夹即可。
 
 如果在开服：只装在客户端就够了。装在服务端也没有坏处，所有 mixin 都只注册在客户端侧。
 
@@ -81,4 +83,4 @@ JEI 分阶段排序，每一阶段只处理上一阶段留下的并列项：
 
 GNU LGPL v3.0，与上游项目一致，详见 [`LICENSE`](LICENSE)。
 
-原作者 **AqumpusAXY** 与 **JasmineRain**。本版本为 Minecraft 1.21.1 / NeoForge 移植版，包含源自 Applied Energistics 2 的代码。
+原作者 **AqumpusAXY** 与 **JasmineRain**（[`applied-enough-items`](https://github.com/AquentisAXY/applied-enough-items)）。本版本为 Minecraft 1.21.1 / NeoForge 移植版，包含源自 Applied Energistics 2 的代码。
