@@ -29,7 +29,7 @@ JEI is optional: the ordering rules are reimplemented here rather than called fr
 
 ## Installation
 
-Drop the jar into your `mods` folder.
+Grab the jar from [Releases](https://github.com/mspw11/applied-enough-items/releases/latest), then drop it into your `mods` folder.
 
 ## How the JEI order is built
 

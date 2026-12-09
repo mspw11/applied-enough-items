@@ -27,7 +27,7 @@ JEI 是可选项。模组内部实现了 JEI 的物品排序规则，不调用�
 
 ## 安装
 
-把 jar 放进 `mods` 文件夹即可。
+从 [Releases](https://github.com/mspw11/applied-enough-items/releases/latest) 下载 jar，放进 `mods` 文件夹即可。
 
 ## JEI 顺序是怎么来的
 
