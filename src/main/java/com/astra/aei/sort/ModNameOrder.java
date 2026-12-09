@@ -22,16 +22,25 @@ public final class ModNameOrder {
 
     private static final String MINECRAFT = "minecraft";
 
+    /** Lazily built, then reused for the rest of the session. */
     private static Map<String, Integer> ranks;
 
     /**
-     * @return the mod's position in the JEI mod order, or {@link Integer#MAX_VALUE}
-     *         if the mod is unknown
+     * @return the mod's position in the JEI mod order, or
+     *         {@link Integer#MAX_VALUE} if the mod is unknown
      */
     public static int getRank(String modId) {
         return ranks().getOrDefault(modId, Integer.MAX_VALUE);
     }
 
+    /**
+     * The mod order, built on first use and cached afterwards.
+     * <p>
+     * Synchronized because the first call can come from the render thread while
+     * another screen is still initializing; every later call is a plain map read.
+     *
+     * @return mod id to rank, empty if called before mod loading finished
+     */
     public static synchronized Map<String, Integer> ranks() {
         if (ranks == null) {
             ranks = build();
@@ -51,6 +60,7 @@ public final class ModNameOrder {
                 // `false` sorts before `true`, so minecraft ends up first.
                 .comparing((IModInfo info) -> !MINECRAFT.equals(info.getModId()))
                 .thenComparing(IModInfo::getDisplayName, String.CASE_INSENSITIVE_ORDER)
+                // Two mods may share a display name; mod id keeps it deterministic.
                 .thenComparing(IModInfo::getModId));
 
         Map<String, Integer> result = new HashMap<>(mods.size() * 2);

@@ -4,6 +4,12 @@ import java.util.Locale;
 
 /**
  * The sort orders a player can pick for AE2 storage terminals.
+ * <p>
+ * Declaration order is load-bearing: the sort button in the terminal cycles
+ * through {@link #values()} in exactly this order, so reordering the constants
+ * changes what the button does. The name written to the config file is the
+ * constant name in lower case, which means renaming a constant silently resets
+ * that player's choice to the default.
  */
 public enum CustomSortOrder {
 

@@ -37,12 +37,18 @@ public class SortOrderButton extends IconButton {
         this.onChanged = onChanged;
     }
 
+    /** Entry point for a plain left click: advances one step. */
     private static void onPress(Button button) {
         if (button instanceof SortOrderButton sortButton) {
             sortButton.cycle(false);
         }
     }
 
+    /**
+     * Advances to the next order, wrapping around at both ends.
+     *
+     * @param backwards true for a right click, which walks the list backwards
+     */
     private void cycle(boolean backwards) {
         CustomSortOrder[] values = CustomSortOrder.values();
         CustomSortOrder current = SortOrderStore.get();
@@ -107,6 +113,7 @@ public class SortOrderButton extends IconButton {
                 Component.translatable("gui.applied_enough_items.sort_by." + order.name().toLowerCase(Locale.ROOT)));
     }
 
+    /** The icon for each mode; only JEI needs a texture of our own. */
     private static Blitter iconFor(CustomSortOrder order) {
         return switch (order) {
             // The one icon AE2 does not have.

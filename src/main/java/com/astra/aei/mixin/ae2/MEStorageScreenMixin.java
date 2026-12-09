@@ -46,6 +46,13 @@ public abstract class MEStorageScreenMixin {
     @Shadow
     private SettingToggleButton<SortOrder> sortByToggle;
 
+    /**
+     * Replaces the button in place, keeping its slot in the toolbar.
+     * <p>
+     * Runs after the constructor has created AE2's button and added it to the
+     * toolbar, but before {@code init()} copies that toolbar onto the screen -
+     * so the screen only ever sees our button.
+     */
     @Inject(method = "<init>", at = @At("RETURN"))
     private void aei$replaceSortOrderButton(MEStorageMenu menu, Inventory playerInventory, Component title,
             ScreenStyle screenStyle, CallbackInfo ci) {

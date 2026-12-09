@@ -24,10 +24,23 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class ItemCreativeModeTabOrder {
 
+    /** Item to position in the creative inventory. Absent means "no tab". */
     private static final Map<Item, Integer> RANKS = new HashMap<>();
 
+    /** Set once the map has been built successfully. */
     private static boolean initialized;
 
+    /**
+     * Builds the rank map from the creative inventory.
+     * <p>
+     * Has to run on the client thread with a level present: tab contents depend
+     * on the enabled feature flags and on the synced registries, neither of
+     * which exists before joining a world. Normally called from
+     * {@code ClientInit} on world join; {@link #getRank(Item)} retries if that
+     * was skipped.
+     * <p>
+     * Safe to call repeatedly - the second call is a no-op.
+     */
     public static void init() {
         if (initialized) {
             return;
@@ -35,6 +48,7 @@ public final class ItemCreativeModeTabOrder {
 
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
+            // Not in a world yet; leave initialized = false so getRank() retries.
             return;
         }
 
@@ -58,6 +72,7 @@ public final class ItemCreativeModeTabOrder {
 
             rank = addItems(tab.getDisplayItems(), rank);
 
+            // Items a tab only exposes on its search page still belong to it.
             var searchItems = tab.getSearchTabDisplayItems();
             if (!searchItems.isEmpty()) {
                 rank = addItems(searchItems, rank);
@@ -67,7 +82,11 @@ public final class ItemCreativeModeTabOrder {
         initialized = true;
     }
 
-    /** @return the next free rank */
+    /**
+     * Assigns ranks to the given stacks, skipping empty ones.
+     *
+     * @return the next free rank
+     */
     private static int addItems(Iterable<ItemStack> items, int rank) {
         int next = rank;
         for (ItemStack stack : items) {
@@ -83,6 +102,10 @@ public final class ItemCreativeModeTabOrder {
         return next;
     }
 
+    /**
+     * @return the item's position in the creative inventory, or
+     *         {@link Integer#MAX_VALUE} if it never appears in any tab
+     */
     public static int getRank(Item item) {
         if (!initialized) {
             // Safety net: ClientInit normally builds this on world join. If that

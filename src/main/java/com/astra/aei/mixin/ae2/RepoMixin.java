@@ -22,10 +22,21 @@ import appeng.menu.me.common.GridInventoryEntry;
  * {@code Repo.getComparator} is the single funnel for every storage screen -
  * ME terminal, ME chest, portable cells - so overriding it here covers them all
  * without touching a single screen class.
+ * <p>
+ * Injected at HEAD with a cancelled return value rather than with
+ * {@code @Overwrite}: the original method is a pure switch over its arguments,
+ * so cancelling it loses nothing, and a HEAD injection keeps the mixin valid
+ * even if AE2 adds branches to the method later.
  */
 @Mixin(value = Repo.class, remap = false)
 public abstract class RepoMixin {
 
+    /**
+     * Answers with this mod's comparator for the order the player picked.
+     * <p>
+     * Amount sorting has nothing mod-specific about it, so that case delegates
+     * to AE2's own comparators instead of duplicating them.
+     */
     @Inject(method = "getComparator", at = @At("HEAD"), cancellable = true)
     private void aei$useCustomSortOrder(SortOrder sortOrder, SortDir sortDir,
             CallbackInfoReturnable<Comparator<? super GridInventoryEntry>> cir) {
@@ -38,6 +49,7 @@ public abstract class RepoMixin {
         });
     }
 
+    /** Compares entries by the key they hold, using the given key comparator. */
     private static Comparator<GridInventoryEntry> byKey(Comparator<AEKey> keyComparator) {
         return Comparator.comparing(GridInventoryEntry::getWhat, keyComparator);
     }

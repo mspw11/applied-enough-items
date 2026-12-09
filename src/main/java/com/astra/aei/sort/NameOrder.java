@@ -34,11 +34,17 @@ import appeng.api.stacks.AEKey;
  */
 public final class NameOrder {
 
-    /** Roughly the number of distinct keys a large pack can show; cache only. */
+    /**
+     * Upper bound for the cache. Roughly the number of distinct keys a large
+     * pack can show; past it the cache is dropped wholesale rather than
+     * evicted entry by entry, since rebuilding is cheap compared to sorting.
+     */
     private static final int CACHE_LIMIT = 16384;
 
+    /** Display name to collation key. Cleared when the game language changes. */
     private static final Map<String, CollationKey> CACHE = new ConcurrentHashMap<>();
 
+    /** Collator for {@link #collatorLanguage}; rebuilt when the language changes. */
     private static Collator collator;
     private static String collatorLanguage;
 
@@ -56,6 +62,8 @@ public final class NameOrder {
             return result;
         }
 
+        // Collation ignores case at SECONDARY strength, so names that differ
+        // only in case still need a stable order.
         result = String.CASE_INSENSITIVE_ORDER.compare(leftName, rightName);
         if (result != 0) {
             return result;
@@ -64,6 +72,7 @@ public final class NameOrder {
         return left.getId().compareTo(right.getId());
     };
 
+    /** {@link #ASC} reversed. */
     public static final Comparator<AEKey> DESC = ASC.reversed();
 
     private static CollationKey collationKey(String name) {
@@ -87,6 +96,8 @@ public final class NameOrder {
             // The game language can be changed at runtime; the cached keys were
             // built for the old locale, so drop them too.
             collator = Collator.getInstance(localeFor(language));
+            // SECONDARY compares letters first and case/accents second, which
+            // is what a player expects from "sort by name".
             collator.setStrength(Collator.SECONDARY);
             collatorLanguage = language;
             CACHE.clear();

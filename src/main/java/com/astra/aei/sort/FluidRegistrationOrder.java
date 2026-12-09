@@ -17,10 +17,18 @@ import net.minecraft.world.level.material.Fluid;
  */
 public final class FluidRegistrationOrder {
 
+    /** Fluid to registration index. Absent means "not registered". */
     private static final Map<Fluid, Integer> RANKS = new HashMap<>();
 
+    /** Set once the map has been built successfully. */
     private static boolean initialized;
 
+    /**
+     * Builds the rank map from the fluid registry.
+     * <p>
+     * Unlike the creative tabs this needs no level: the registry is frozen
+     * before the client joins a world. Safe to call repeatedly.
+     */
     public static void init() {
         if (initialized) {
             return;
@@ -39,6 +47,10 @@ public final class FluidRegistrationOrder {
         initialized = true;
     }
 
+    /**
+     * @return the fluid's registration index, or {@link Integer#MAX_VALUE} if
+     *         the fluid is not registered
+     */
     public static int getRank(Fluid fluid) {
         if (!initialized) {
             init();
